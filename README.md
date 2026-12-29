@@ -115,7 +115,7 @@ npm test       # also fails when dist/ is out of date
 Pushing a version tag publishes the package to npm, through `.github/workflows/publish.yml`:
 
 ```sh
-npm version 6.0.0-alpha.2       # updates package.json, commits and tags v6.0.0-alpha.2
+npm version 6.0.0-alpha.2       # updates package.json and dist/, commits, tags v6.0.0-alpha.2
 git push --follow-tags
 ```
 

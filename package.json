@@ -53,6 +53,7 @@
     "start": "node build/dev.js",
     "build": "node build/build.js",
     "test": "node --test \"test/*.test.js\"",
+    "version": "npm run build && git add dist",
     "prepack": "npm run build"
   },
   "publishConfig": {
