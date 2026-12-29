@@ -13,17 +13,37 @@
   // Alerts are tonal blocks; the border stays, transparent, for forced colors mode
   .alert { border-color: transparent; }
 
-  // Bars are thin, unless they carry a label
-  .progress:has(.progress-bar:not(:empty)) { --progress-height: 1.25rem; }
-
-  .progress-bar { border-radius: inherit; }
-
   // The card edge already closes the table
-  .card > .table:last-child > :last-child > :last-child > * { border-block-end-width: 0; }
+  :is(.card > .table:last-child, .card > .table-responsive:last-child > .table) > :last-child > :last-child > * { border-block-end-width: 0; }
 
   .table thead th {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     color: var(--fg-3);
   }
+
+  // Dialogs grow into place
+  .dialog:not(.dialog-instant, .dialog-slide-down, .dialog-slide-up, .dialog-fullscreen) {
+    &:not([open]),
+    &.hiding { transform: scale(.92); }
+
+    @starting-style {
+      &[open] { transform: scale(.92); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:not([open]),
+      &.hiding { transform: none; }
+    }
+  }
+
+  // Carousels show rounded cards
+  .carousel-item {
+    overflow: hidden;
+    border-radius: var(--carousel-item-shape);
+  }
+
+  .avatar { flex-shrink: 0; }
+
+  .placeholder { border-radius: var(--radius-5); }
 }

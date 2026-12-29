@@ -21,7 +21,7 @@ test('default build', async t => {
   })
 
   await t.test('has the Material additions', () => {
-    for (const name of ['btn-raised', 'btn-fab', 'form-control-filled', 'form-floating-outlined', 'card-elevated', 'elevation-5', 'line-clamp-6', 'typography-title-lg', 'ripple']) {
+    for (const name of ['btn-raised', 'btn-fab', 'form-control-filled', 'form-floating-outlined', 'card-elevated', 'elevation-5', 'line-clamp-6', 'typography-title-lg', 'ripple', 'btn-xl', 'btn-split', 'menu-fab', 'toolbar', 'nav-rail', 'nav-bar', 'progress-wavy', 'loading-indicator', 'shape-cookie', 'density-compact']) {
       assert.match(css, new RegExp(`\\.${name}\\b`), name)
     }
   })
@@ -46,6 +46,11 @@ test('options merge with the defaults', async () => {
   assert.match(css, /--bs-card-bg: var\(--bs-bg-surface\)/, 'other card tokens stay')
   assert.match(css, /--bs-info-contrast: rebeccapurple/, 'nested theme key')
   assert.match(css, /--bs-info-base: #00838f/, 'other theme keys stay')
+})
+
+test('page transitions are opt-in', async () => {
+  assert.doesNotMatch(await compile(), /@view-transition/)
+  assert.match(await compile('$enable-view-transitions: true'), /@view-transition/)
 })
 
 test('the JavaScript bundle has Bootstrap and Ripple, and no imports', async () => {

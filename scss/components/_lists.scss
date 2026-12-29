@@ -1,0 +1,66 @@
+// Lists and accordions: separate rows with a hairline gap, rounded at the ends.
+// Lists inside a card, flush and horizontal lists keep Bootstrap's joined rows.
+@layer custom {
+  .list-group:not(.list-group-flush, [class*="list-group-horizontal"], .card > *) {
+    gap: .125rem;
+
+    > .list-group-item {
+      margin-block-start: 0;
+      border-color: transparent;
+      border-radius: var(--list-shape-inner);
+
+      &:first-child {
+        border-start-start-radius: var(--list-group-border-radius);
+        border-start-end-radius: var(--list-group-border-radius);
+      }
+
+      &:last-child {
+        border-end-start-radius: var(--list-group-border-radius);
+        border-end-end-radius: var(--list-group-border-radius);
+      }
+
+      &.active { border-radius: var(--list-group-border-radius); }
+    }
+
+    > .list-group-item-action {
+      transition: border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast), background-color var(--motion-effects-duration);
+    }
+  }
+
+  .card > .list-group { --list-group-bg: transparent; }
+
+  .accordion {
+    display: grid;
+    gap: .125rem;
+  }
+
+  .accordion-item {
+    border-radius: var(--list-shape-inner);
+    transition: border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast);
+
+    &:not(:first-of-type) { margin-block-start: 0; }
+
+    &:first-of-type {
+      border-start-start-radius: var(--accordion-border-radius);
+      border-start-end-radius: var(--accordion-border-radius);
+    }
+
+    &:last-of-type {
+      border-end-start-radius: var(--accordion-border-radius);
+      border-end-end-radius: var(--accordion-border-radius);
+    }
+
+    &[open] { border-radius: var(--accordion-border-radius); }
+
+    > .accordion-header {
+      font-weight: var(--font-weight-medium);
+      border-radius: inherit;
+
+      &:hover { background-color: color-mix(in oklch, currentcolor 6%, transparent); }
+    }
+
+    > .accordion-body { padding-block-start: .25rem; }
+  }
+
+  .accordion-icon { transition-timing-function: var(--motion-spatial-fast); }
+}

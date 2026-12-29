@@ -1,0 +1,22 @@
+/* Layout of the example page only. Components come from dist/css/materialize.css. */
+.app { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 100dvh; }
+.app-rail { position: sticky; top: 0; align-self: start; height: 100dvh; }
+.app-bottom { display: none; }
+.app-main { width: 100%; max-width: 84rem; padding: 2rem 2rem 4rem .5rem; }
+.app-header { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.app-header > :last-child { flex: none; align-items: center; }
+.kpi { flex-direction: row; gap: 1.25rem; align-items: center; padding: 1.5rem; }
+.kpi-icon { display: grid; flex-shrink: 0; width: 4rem; height: 4rem; place-items: center; color: var(--bs-theme-contrast); background-color: var(--bs-theme-bg); }
+.app-columns { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 2rem; align-items: start; margin-top: 2rem; }
+
+@media (width < 1024px) {
+  .app-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (width < 768px) {
+  .app { display: block; }
+  .app-rail { display: none; }
+  .app-bottom { position: fixed; inset: auto 0 0; z-index: 10; display: flex; }
+  .app-main { padding: 1.25rem 1rem 7rem; }
+}

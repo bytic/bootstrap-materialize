@@ -46,6 +46,7 @@ Version 6 is a rewrite on Bootstrap 6. Bootstrap changed most class names and it
 | `.nav-tabs.flat-tabs` | `.nav-tabs`; this is now the default look |
 | `.carousel-indicators.indicators-pips` | Bootstrap's own indicators |
 | `.shadow-1` to `.shadow-24`, `.shadow-xs` to `.shadow-xxl` | `.elevation-1` to `.elevation-5`, or Bootstrap's `.shadow-*` |
+| `.btn-group` | Same name; buttons now have a small gap between them |
 | `.shadow-soft-*`, `.shadow-strong-*` | `.shadow-*` with `.shadow-opacity-*` |
 | `.typography-headline`, `.typography-title`, ... | `.typography-headline-md`, `.typography-title-lg`, ... |
 | `.line-clamp-7` to `.line-clamp-20` | Set `$line-clamps: 20` |

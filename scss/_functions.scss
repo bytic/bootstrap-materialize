@@ -1,7 +1,10 @@
+@use "sass:list";
+@use "sass:math";
+
 // Text color that stays readable on `$color`, computed by the browser.
 // It has to run at runtime because the base color can change at runtime.
 @function auto-contrast($color) {
-  @return oklch(from #{$color} clamp(0, (.63 - l) * 1000, 1) 0 0);
+  @return oklch(from #{$color} clamp(0, (.605 - l) * 1000, 1) 0 0);
 }
 
 // Same hue as `$color`, moved to a fixed lightness. Fixed lightness steps are
@@ -37,4 +40,25 @@
     "#{$key} oklch(from var(--sc, var(--shadow-color)) l c h / calc(#{$key-alpha} * var(--shadow-strength) * var(--so, 1)))",
     "#{$ambient} oklch(from var(--sc, var(--shadow-color)) l c h / calc(#{$ambient-alpha} * var(--shadow-strength) * var(--so, 1)))"
   };
+}
+
+// A neutral that carries a hint of the brand hue, so surfaces follow the primary color
+@function neutral($lightness, $chroma) {
+  @return oklch(from var(--primary-base) $lightness min(c, #{$chroma}) h);
+}
+
+// A round Material shape as a polygon: a circle whose radius waves `$lobes` times by `$depth`.
+// All shapes have the same number of points, so they can morph into each other.
+@function shape($lobes, $depth, $height: 1) {
+  $points: ();
+
+  @for $i from 0 to 72 {
+    $angle: $i * 5deg;
+    $radius: 50% * (1 - $depth + $depth * math.cos($angle * $lobes));
+    $x: math.round((50% + $radius * math.sin($angle)) * 10) * .1;
+    $y: math.round((50% - $radius * math.cos($angle) * $height) * 10) * .1;
+    $points: list.append($points, $x $y, comma);
+  }
+
+  @return polygon(#{$points});
 }

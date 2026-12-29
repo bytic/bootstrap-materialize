@@ -12,6 +12,7 @@
 <body>
   <header class="docs-bar">
     <strong class="typography-title-lg">Bootstrap Materialize <span class="badge badge-subtle theme-primary">6.0</span></strong>
+    <a class="btn-subtle theme-primary" href="dashboard.html">Example page</a>
     <label class="docs-brand">Brand color <input type="color" class="form-control form-control-color" id="brand" value="#1976d2"></label>
     <button type="button" class="btn-text theme-primary btn-icon" id="mode" aria-label="Switch between light and dark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></button>
   </header>
@@ -42,6 +43,16 @@
           <div class="swatch theme-info"><span>Info</span><span>Subtle</span></div>
           <div class="swatch theme-inverse"><span>Inverse</span><span>Subtle</span></div>
         </div>
+        <h3 class="typography-title-sm fg-3">Shapes</h3>
+        <div class="demo-row">
+          <div class="shape shape-sunny theme-primary">sunny</div>
+          <div class="shape shape-cookie theme-accent">cookie</div>
+          <div class="shape shape-pentagon theme-secondary">pentagon</div>
+          <div class="shape shape-oval theme-success">oval</div>
+          <div class="shape shape-clover theme-danger">clover</div>
+          <div class="shape shape-flower theme-warning">flower</div>
+          <div class="shape shape-burst theme-info">burst</div>
+        </div>
         <h3 class="typography-title-sm fg-3">Elevation</h3>
         <div class="demo-row">
           <div class="level elevation-0">0</div>
@@ -64,6 +75,7 @@
         <p class="typography-body-lg mb-5">Body large. Most reading text uses this size.</p>
         <p class="typography-body-md mb-5">Body medium. For supporting text next to a title.</p>
         <p class="typography-label-lg mb-5">Label large</p>
+        <p class="typography-headline-sm typography-emphasized mb-5">Headline small, emphasized</p>
       </section>
 
       <section id="buttons" class="demo">
@@ -119,6 +131,7 @@
           <button type="button" class="btn-solid theme-primary btn-lg">Large</button>
           <button type="button" class="btn-solid theme-primary btn-sm">Small</button>
           <button type="button" class="btn-solid theme-primary btn-xs">Extra small</button>
+          <button type="button" class="btn-solid theme-primary btn-xl">Extra large</button>
           <button type="button" class="btn-solid theme-primary" disabled>Disabled</button>
           <button type="button" class="btn-solid theme-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 17 7-17 7 3-7zM7 12h7"/></svg> With icon</button>
           <button type="button" class="btn-subtle theme-primary btn-icon" aria-label="Edit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
@@ -128,10 +141,16 @@
           <button type="button" class="btn-subtle theme-primary btn-fab" aria-label="Add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           <button type="button" class="btn-solid theme-primary btn-fab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></svg> Compose</button>
           <div class="btn-group" role="group" aria-label="View">
-              <label class="btn-check btn-outline theme-primary"><input type="radio" name="view" checked> Day</label>
-              <label class="btn-check btn-outline theme-primary"><input type="radio" name="view"> Week</label>
-              <label class="btn-check btn-outline theme-primary"><input type="radio" name="view"> Month</label>
+              <label class="btn-check btn-subtle theme-primary"><input type="radio" name="view" checked> Day</label>
+              <label class="btn-check btn-subtle theme-primary"><input type="radio" name="view"> Week</label>
+              <label class="btn-check btn-subtle theme-primary"><input type="radio" name="view"> Month</label>
             </div>
+        </div>
+        <h3 class="typography-title-sm fg-3">Split button, FAB menu and toolbar</h3>
+        <div class="demo-row">
+          <div class="btn-group btn-split"><button type="button" class="btn-solid theme-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 17 7-17 7 3-7zM7 12h7"/></svg> Publish</button><button type="button" class="btn-solid theme-primary btn-icon" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="More publish options"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu"><a class="menu-item" href="#buttons">Publish later</a><a class="menu-item" href="#buttons">Save as draft</a></div></div>
+          <div><button type="button" class="btn-solid theme-primary btn-fab" data-bs-toggle="menu" data-bs-placement="top-end" aria-expanded="false" aria-label="Create"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="menu menu-fab"><a class="menu-item" href="#buttons"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg> Event</a><a class="menu-item" href="#buttons"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"/></svg> Participant</a><a class="menu-item" href="#buttons"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg> Reminder</a></div></div>
+          <div class="toolbar toolbar-vibrant" role="toolbar" aria-label="Item actions"><button type="button" class="btn-text theme-primary btn-icon" aria-label="Edit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button><button type="button" class="btn-text theme-primary btn-icon" aria-label="Copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button><button type="button" class="btn-text theme-primary btn-icon" aria-label="Share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7l4-4 4 4M5 13v7h14v-7"/></svg></button><button type="button" class="btn-solid theme-primary">Save</button></div>
         </div>
       </section>
 
@@ -195,6 +214,11 @@
             <div class="form-range"><input type="range" class="form-range-input" id="rng" value="60" aria-label="Volume"></div>
           </div>
         </div>
+        <div class="demo-grid mt-9">
+          <div class="form-field"><label class="form-label" for="date1">Date picker</label><input type="text" class="form-control" id="date1" data-bs-toggle="datepicker" placeholder="Choose a date"></div>
+          <div class="form-field"><label class="form-label" for="otp1">One-time code</label><div class="otp" data-bs-otp><input type="text" class="form-control" id="otp1" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></div></div>
+          <div class="form-field"><label class="form-label" for="pw1">Password</label><div><input type="password" class="form-control" id="pw1" value="correct horse 9" autocomplete="off"><div class="strength" data-bs-strength><div class="strength-segment"></div><div class="strength-segment"></div><div class="strength-segment"></div><div class="strength-segment"></div></div></div></div>
+        </div>
       </section>
 
       <section id="cards" class="demo">
@@ -247,6 +271,10 @@
             <nav aria-label="Pages"><ul class="pagination"><li class="page-item disabled"><a class="page-link">Previous</a></li><li class="page-item"><a class="page-link" href="#navigation">1</a></li><li class="page-item active" aria-current="page"><a class="page-link" href="#navigation">2</a></li><li class="page-item"><a class="page-link" href="#navigation">3</a></li><li class="page-item"><a class="page-link" href="#navigation">Next</a></li></ul></nav>
           </div>
         </div>
+        <div class="demo-grid mt-9">
+          <div class="frame"><nav class="nav nav-bar" aria-label="Main, bottom bar"><a class="nav-link active" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="nav-link" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Events</span></a><a class="nav-link" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg><span>Alerts</span></a><a class="nav-link" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"/></svg><span>Profile</span></a></nav></div>
+          <div class="frame frame-rail"><nav class="nav nav-rail" aria-label="Main, side rail"><a class="nav-link" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="nav-link active" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Events</span></a><a class="nav-link" href="#navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></svg><span>Alerts</span></a></nav></div>
+        </div>
       </section>
 
       <section id="overlays" class="demo">
@@ -289,7 +317,9 @@
         <div class="vstack gap-4 mb-7">
           <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 40%"></div></div>
           <div class="progress" role="progressbar" aria-label="Import" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 65%">65%</div></div>
+          <div class="progress progress-wavy" role="progressbar" aria-label="Sync" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 55%"></div></div>
         </div>
+        <div class="demo-row"><span class="loading-indicator" role="status" aria-label="Loading"></span><span class="loading-indicator loading-indicator-contained" role="status" aria-label="Loading"></span><span class="loading-indicator loading-indicator-contained loading-indicator-lg theme-accent" role="status" aria-label="Loading"></span></div>
         <ol class="stepper stepper-horizontal"><li class="stepper-item active">Details</li><li class="stepper-item active">Payment</li><li class="stepper-item">Confirm</li></ol>
       </section>
 

@@ -68,3 +68,14 @@ html { scroll-padding-top: 5rem; }
   .demo { padding: 1.25rem; }
   .demo-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.shape { display: grid; width: 6.5rem; height: 6.5rem; place-items: center; font-size: var(--bs-font-size-xs); color: var(--bs-theme-fg-emphasis); background-color: var(--bs-theme-bg-muted); }
+.frame { overflow: hidden; align-self: start; border-radius: 1.25rem; }
+.frame-rail { width: fit-content; background-color: var(--bs-bg-1); }
+.docs-bar a { flex-shrink: 0; }
+
+
+@media (width < 576px) {
+  .docs-bar { flex-wrap: wrap; padding: .75rem 1rem; }
+  .docs-bar strong { width: 100%; }
+}

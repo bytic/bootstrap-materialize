@@ -10,6 +10,13 @@
       letter-spacing: list.nth($style, 4);
     }
   }
+
+  // Heavier version of any type class, for the one thing that should stand out
+  @each $name, $style in $type-scale {
+    .typography-#{$name}.typography-emphasized {
+      font-weight: if(sass(list.nth($style, 3) == 400): 600; else: 700);
+    }
+  }
 }
 
 @layer utilities {

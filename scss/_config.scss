@@ -34,14 +34,14 @@ $theme-colors: map.deep-merge(
 $theme-bgs: () !default;
 $theme-bgs: map.merge(
   (
-    "body": light-dark(var(--gray-025), var(--gray-975)),
-    "surface": light-dark(var(--white), var(--gray-950)),
+    "body": light-dark(neutral(.976, .009), neutral(.155, .012)),
+    "surface": light-dark(var(--white), neutral(.195, .014)),
     // Things that float: menus, dialogs, elevated cards. Shadows barely show in dark mode, so the tone changes.
-    "raised": light-dark(var(--white), var(--gray-900)),
-    "1": light-dark(var(--gray-050), var(--gray-900)),
-    "2": light-dark(color-mix(in oklch, var(--gray-050), var(--gray-100)), color-mix(in oklch, var(--gray-900), var(--gray-800))),
-    "3": light-dark(var(--gray-100), var(--gray-800)),
-    "4": light-dark(var(--gray-200), var(--gray-700)),
+    "raised": light-dark(var(--white), neutral(.24, .016)),
+    "1": light-dark(neutral(.965, .014), neutral(.235, .016)),
+    "2": light-dark(neutral(.942, .018), neutral(.275, .018)),
+    "3": light-dark(neutral(.915, .022), neutral(.32, .02)),
+    "4": light-dark(neutral(.88, .026), neutral(.38, .022)),
   ),
   $theme-bgs
 );
@@ -81,16 +81,31 @@ $root-tokens: map.merge(
     // Outline of form controls; at least 3:1 against surfaces
     --outline-color: light-dark(var(--gray-500), var(--gray-500)),
 
-    // Shapes
+    // A tint that shows on any background, for rows in lists and accordions
+    --bg-tint: light-dark(color-mix(in oklch, var(--primary-base) 7%, transparent), color-mix(in oklch, var(--primary-fg) 9%, transparent)),
+
+    // Shapes. `--btn-shape` is a maximum: a button is never rounder than a pill.
     --btn-shape: var(--radius-pill),
-    --card-shape: var(--radius-9),
+    --btn-shape-pressed: .5rem,
+    --btn-shape-inner: .375rem,
+    --card-shape: 1.25rem,
+    --list-shape: 1rem,
+    --list-shape-inner: .25rem,
     --dialog-shape: 1.75rem,
 
-    // Motion
-    --motion-standard: cubic-bezier(.2, 0, 0, 1),
-    --motion-emphasized: cubic-bezier(.05, .7, .1, 1),
-    --control-transition-timing: var(--motion-standard),
-    --transition-timing-overlay: var(--motion-emphasized),
+    // Motion. "Spatial" curves overshoot a little and are for size, shape and position;
+    // "effects" curves do not, and are for color and opacity.
+    --motion-spatial-fast: cubic-bezier(.42, 1.67, .21, .9),
+    --motion-spatial: cubic-bezier(.38, 1.21, .22, 1),
+    --motion-spatial-slow: cubic-bezier(.39, 1.29, .35, .98),
+    --motion-effects: cubic-bezier(.34, .8, .34, 1),
+    --motion-spatial-fast-duration: .35s,
+    --motion-spatial-duration: .5s,
+    --motion-spatial-slow-duration: .65s,
+    --motion-effects-duration: .2s,
+    --control-transition-timing: var(--motion-effects),
+    --control-transition-duration: var(--motion-effects-duration),
+    --transition-timing-overlay: var(--motion-spatial),
 
     --ripple-opacity: .14,
     --ripple-duration: .5s,
@@ -106,6 +121,14 @@ $root-tokens: map.merge(
     --btn-input-lg-min-height: 3rem,
     --btn-input-lg-padding-x: 1.125rem,
     --btn-input-lg-border-radius: var(--radius-5),
+
+    --btn-input-xl-gap: .5rem,
+    --btn-input-xl-min-height: 3.5rem,
+    --btn-input-xl-padding-y: .5rem,
+    --btn-input-xl-padding-x: 1.5rem,
+    --btn-input-xl-font-size: 1.125rem,
+    --btn-input-xl-line-height: 1.5,
+    --btn-input-xl-border-radius: var(--radius-7),
   ),
   $root-tokens
 );
@@ -116,12 +139,16 @@ $button-tokens: map.merge(
   (
     --btn-padding-x: 1.25rem,
     --btn-font-weight: var(--font-weight-medium),
-    --btn-border-radius: var(--btn-shape),
-    --btn-transition-duration: .2s,
-    --btn-transition-timing: var(--motion-standard),
+    --btn-border-radius: min(var(--btn-shape), var(--btn-min-height) * .5),
+    --btn-transition-property: "border-radius, color, background-color, border-color, box-shadow",
+    --btn-transition-duration: "var(--motion-spatial-fast-duration), var(--motion-effects-duration), var(--motion-effects-duration), var(--motion-effects-duration), var(--motion-effects-duration)",
+    --btn-transition-timing: "var(--motion-spatial-fast), var(--motion-effects), var(--motion-effects), var(--motion-effects), var(--motion-effects)",
   ),
   $button-tokens
 );
+
+$button-sizes: () !default;
+$button-sizes: map.merge(("xl": true), $button-sizes);
 
 $button-variants: () !default;
 $button-variants: map.merge(
@@ -135,7 +162,8 @@ $button-variants: map.merge(
     "subtle": (
       "base": ("bg": "bg-subtle", "color": "fg-emphasis", "border-color": "transparent"),
       "hover": ("bg": ("bg-muted", "bg-subtle"), "color": "fg-emphasis", "border-color": "transparent"),
-      "active": ("bg": "bg-muted", "color": "fg-emphasis", "border-color": "transparent"),
+      // Selected or open: filled, so it stands out next to its neighbors
+      "active": ("bg": "bg", "color": "contrast", "border-color": "transparent"),
     ),
   ),
   $button-variants
@@ -168,7 +196,7 @@ $form-floating-tokens: map.merge(
     --form-floating-label-opacity: 75%,
     --form-floating-label-transform: translate(.25rem, -.75rem) scale(.75),
     --form-floating-transition-duration: .15s,
-    --form-floating-transition-timing: var(--motion-standard),
+    --form-floating-transition-timing: var(--motion-effects),
   ),
   $form-floating-tokens
 );
@@ -220,14 +248,17 @@ $switch-tokens: map.merge(
 $range-tokens: () !default;
 $range-tokens: map.merge(
   (
-    --range-track-height: .375rem,
-    --range-track-bg: var(--primary-bg-muted),
+    --range-track-height: 1rem,
+    --range-track-bg: var(--theme-bg-muted, var(--primary-bg-muted)),
     --range-track-fill-bg: var(--theme-bg, var(--primary-bg)),
     --range-track-box-shadow: none,
-    --range-thumb-width: 1.25rem,
+    --range-thumb-width: .25rem,
+    --range-thumb-height: 2.5rem,
+    --range-thumb-gap: .375rem,
     --range-thumb-bg: var(--theme-bg, var(--primary-bg)),
+    --range-thumb-active-bg: var(--theme-bg, var(--primary-bg)),
     --range-thumb-border: 0,
-    --range-thumb-box-shadow: var(--box-shadow-xs),
+    --range-thumb-box-shadow: none,
   ),
   $range-tokens
 );
@@ -236,10 +267,14 @@ $range-tokens: map.merge(
 $accordion-tokens: () !default;
 $accordion-tokens: map.merge(
   (
-    --accordion-bg: var(--bg-surface),
-    --accordion-btn-bg: var(--bg-surface),
+    --accordion-bg: var(--bg-tint),
+    --accordion-btn-bg: transparent,
+    --accordion-border-width: 0px,
+    --accordion-border-radius: var(--list-shape),
+    --accordion-panel-transition-duration: .3s,
+    --accordion-panel-transition-timing: var(--motion-effects),
     --accordion-btn-color: var(--fg-body),
-    --accordion-active-bg: var(--primary-bg-subtle),
+    --accordion-active-bg: transparent,
     --accordion-active-color: var(--primary-fg-emphasis),
   ),
   $accordion-tokens
@@ -310,7 +345,7 @@ $drawer-tokens: () !default;
 $drawer-tokens: map.merge(
   (
     --drawer-bg: var(--bg-raised),
-    --drawer-width: 360px,
+    --drawer-width: 22.5rem,
     --drawer-padding-x: 1.5rem,
     --drawer-padding-y: 1.25rem,
     --drawer-border-width: 0px,
@@ -332,9 +367,11 @@ $drawer-backdrop-tokens: map.merge(
 $list-group-tokens: () !default;
 $list-group-tokens: map.merge(
   (
-    --list-group-bg: var(--bg-surface),
-    --list-group-disabled-bg: var(--bg-surface),
-    --list-group-border-radius: var(--radius-7),
+    --list-group-bg: var(--bg-tint),
+    --list-group-disabled-bg: var(--bg-tint),
+    --list-group-action-hover-bg: var(--bg-2),
+    --list-group-action-active-bg: var(--bg-3),
+    --list-group-border-radius: var(--list-shape),
     --list-group-item-padding-y: var(--spacer-4),
     --list-group-active-color: var(--primary-fg-emphasis),
     --list-group-active-bg: var(--primary-bg-subtle),
@@ -456,24 +493,132 @@ $tooltip-tokens: map.merge(
   $tooltip-tokens
 );
 
+$avatar-tokens: () !default;
+$avatar-tokens: map.merge(
+  (
+    --avatar-bg: var(--primary-bg-subtle),
+    --avatar-color: var(--primary-fg-emphasis),
+    --avatar-border-color: var(--bg-surface),
+    --avatar-status-border-color: var(--bg-surface),
+  ),
+  $avatar-tokens
+);
+
+$breadcrumb-tokens: () !default;
+$breadcrumb-tokens: map.merge(
+  (
+    --breadcrumb-link-hover-bg: var(--bg-2),
+    --breadcrumb-link-active-color: var(--fg-body),
+    --breadcrumb-link-border-radius: var(--radius-pill),
+  ),
+  $breadcrumb-tokens
+);
+
+$carousel-tokens: () !default;
+$carousel-tokens: map.merge(
+  (
+    --carousel-gap: 1rem,
+    --carousel-items-gap: .5rem,
+    --carousel-item-shape: 1.75rem,
+    --carousel-indicator-bg: var(--primary-bg),
+    --carousel-indicator-width: .5rem,
+    --carousel-indicator-height: .5rem,
+    --carousel-indicator-spacer: .375rem,
+    --carousel-indicator-width-timing: var(--motion-spatial),
+  ),
+  $carousel-tokens
+);
+
+$combobox-control-tokens: () !default;
+$combobox-control-tokens: map.merge(
+  (
+    --control-border-color: var(--outline-color),
+  ),
+  $combobox-control-tokens
+);
+
+$datepicker-tokens: () !default;
+$datepicker-tokens: map.merge(
+  (
+    --datepicker-bg: var(--bg-raised),
+    --datepicker-border-color: transparent,
+    --datepicker-border-radius: var(--dialog-shape),
+    --datepicker-padding: 1.25rem,
+    --datepicker-day-hover-bg: var(--bg-2),
+    --datepicker-day-today-bg: var(--primary-bg-subtle),
+    --datepicker-day-today-color: var(--primary-fg-emphasis),
+  ),
+  $datepicker-tokens
+);
+
+$otp-tokens: () !default;
+$otp-tokens: map.merge(
+  (
+    --otp-size: 2.75rem,
+    --otp-font-size: 1.25rem,
+    --otp-slot-border-color: var(--outline-color),
+    --otp-slot-border-radius: var(--radius-7),
+  ),
+  $otp-tokens
+);
+
+$stepper-tokens: () !default;
+$stepper-tokens: map.merge(
+  (
+    --stepper-size: 2.25rem,
+    --stepper-bg: var(--bg-3),
+  ),
+  $stepper-tokens
+);
+
+$strength-tokens: () !default;
+$strength-tokens: map.merge(
+  (
+    --strength-margin-top: .5rem,
+    --strength-bg: var(--bg-3),
+  ),
+  $strength-tokens
+);
+
+$navbar-tokens: () !default;
+$navbar-tokens: map.merge(
+  (
+    --navbar-min-height: 4rem,
+    --navbar-bg: transparent,
+    --navbar-brand-font-size: 1.25rem,
+    --navbar-nav-link-padding-x: 1rem,
+    --navbar-active-color: var(--primary-fg-emphasis),
+  ),
+  $navbar-tokens
+);
+
+$navbar-nav-tokens: () !default;
+$navbar-nav-tokens: map.merge(
+  (
+    --nav-link-hover-bg: var(--bg-2),
+    --nav-link-active-bg: var(--primary-bg-subtle),
+  ),
+  $navbar-nav-tokens
+);
+
 // Material additions
 
 // Material 3 type scale: (size, line height, weight, letter spacing)
 $type-scale: () !default;
 $type-scale: map.merge(
   (
-    "display-lg": (3.5625rem, 4rem, 400, -.015625rem),
-    "display-md": (2.8125rem, 3.25rem, 400, 0),
-    "display-sm": (2.25rem, 2.75rem, 400, 0),
+    "display-lg": (clamp(2.75rem, 1.9rem + 3.6vw, 3.5625rem), 1.12, 400, -.02em),
+    "display-md": (clamp(2.25rem, 1.7rem + 2.4vw, 2.8125rem), 1.15, 400, -.015em),
+    "display-sm": (clamp(2rem, 1.7rem + 1.2vw, 2.25rem), 1.2, 400, -.01em),
     "headline-lg": (2rem, 2.5rem, 400, 0),
     "headline-md": (1.75rem, 2.25rem, 400, 0),
     "headline-sm": (1.5rem, 2rem, 400, 0),
     "title-lg": (1.375rem, 1.75rem, 400, 0),
     "title-md": (1rem, 1.5rem, 500, .009375rem),
     "title-sm": (.875rem, 1.25rem, 500, .00625rem),
-    "body-lg": (1rem, 1.5rem, 400, .03125rem),
-    "body-md": (.875rem, 1.25rem, 400, .015625rem),
-    "body-sm": (.75rem, 1rem, 400, .025rem),
+    "body-lg": (1rem, 1.5rem, 400, 0),
+    "body-md": (.875rem, 1.25rem, 400, 0),
+    "body-sm": (.75rem, 1rem, 400, .01em),
     "label-lg": (.875rem, 1.25rem, 500, .00625rem),
     "label-md": (.75rem, 1rem, 500, .03125rem),
     "label-sm": (.6875rem, 1rem, 500, .03125rem),
@@ -493,3 +638,22 @@ $elevations: (
 
 // `.line-clamp-1` up to this number
 $line-clamps: 6 !default;
+
+// Decorative shapes: `--shape-{name}` custom properties and `.shape-{name}` classes
+$shapes: () !default;
+$shapes: map.merge(
+  (
+    "sunny": shape(8, .09),
+    "cookie": shape(9, .055),
+    "pentagon": shape(5, .06),
+    "oval": shape(0, 0, .72),
+    "clover": shape(4, .14),
+    "flower": shape(6, .1),
+    "burst": shape(12, .08),
+  ),
+  $shapes
+);
+
+// Cross-fade between pages of the same site, with no JavaScript. Applies to every
+// page that loads this stylesheet, so it is off until you ask for it.
+$enable-view-transitions: false !default;
