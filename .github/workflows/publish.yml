@@ -1,0 +1,61 @@
+name: Publish to npm
+
+# Runs for tags like 5.0.5 or v5.0.5. See "Releasing" in README.md.
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+*'
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check that the tag matches the version in package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in package.json"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run build
+      - name: Check that dist is up to date
+        run: git diff --exit-code --stat -- dist
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: '*.tgz'
+          if-no-files-found: error
+
+  # Separate job, so that no dependency code runs where publishing is allowed
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm trusted publishing, no token to store
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - name: Publish
+        run: |
+          # Once version 6 or later is npm's "latest", 5.x releases go to "latest-5"
+          latest=$(npm view bytic-bootstrap-materialize dist-tags.latest)
+          case "$GITHUB_REF_NAME" in
+            *-*) dist_tag=next-5 ;;
+            *) if [ "${latest%%.*}" -gt 5 ]; then dist_tag=latest-5; else dist_tag=latest; fi ;;
+          esac
+          npm publish ./*.tgz --tag "$dist_tag"

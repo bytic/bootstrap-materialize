@@ -3,10 +3,6 @@
 .btn-flat {
   background-color: transparent !important;
   border-color: transparent !important;
-
-  &.disabled,
-  &:disabled {
-  }
 }
 
 @each $color, $values in $theme-colors {
