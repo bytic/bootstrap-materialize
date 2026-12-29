@@ -1,34 +1,3 @@
-// Blockquote
-
-//.blockquote {
-//  @include typography-title;
-//
-//  border-left: $blockquote-border-width solid $blockquote-border-color;
-//  margin-bottom: $paragraph-margin-y;
-//  padding: 0 $spacer;
-//}
-//
-//.blockquote-footer {
-//  @include typography-caption;
-//
-//  color: $blockquote-small-color;
-//  display: block;
-//  margin-top: $spacer-xs;
-//
-//  &::before {
-//    content: '\2014 \00A0';
-//  }
-//}
-
-// Emphasis
-
-//mark,
-//.mark {
-//  background-color: $mark-bg;
-//  color: $mark-color;
-//  padding: $mark-padding;
-//}
-
 small,
 .small {
   font-size: $small-font-size;

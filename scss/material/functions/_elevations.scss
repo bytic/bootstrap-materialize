@@ -30,10 +30,6 @@
   $color: $elevations-baseline-color,
   $opacity-boost: 0
 ) {
-  //@if meta.type-of($z-value) != number or not math.is-unitless($z-value) {
-  //  @error "$z-value must be a unitless number, but received '#{$z-value}'";
-  //}
-
   @if $z-value < 0 or $z-value > 24 {
     @error "$z-value must be between 0 and 24, but received '#{$z-value}'";
   }
