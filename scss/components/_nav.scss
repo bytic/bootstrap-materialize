@@ -1,0 +1,62 @@
+@layer custom {
+  // Tabs: no box, a rounded indicator under the active one
+  .nav-tabs {
+    --nav-gap: 0;
+
+    .nav-link {
+      position: relative;
+      padding-block: .75rem;
+      border-color: transparent;
+
+      &::after {
+        position: absolute;
+        inset: auto 1rem 0;
+        height: 3px;
+        content: "";
+        background-color: currentcolor;
+        border-radius: 3px 3px 0 0;
+        opacity: 0;
+        scale: .5 1;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: opacity .2s, scale .2s var(--motion-standard);
+        }
+      }
+
+      &:hover { border-color: transparent; }
+
+      &.active {
+        border-color: transparent;
+
+        &::after {
+          opacity: 1;
+          scale: 1;
+        }
+      }
+    }
+  }
+
+  // Vertical navigation, for example in a drawer
+  .nav-pills-vertical {
+    --nav-pills-bg: transparent;
+    --nav-pills-padding: 0;
+    --nav-pills-link-active-color: var(--primary-fg-emphasis);
+    --nav-pills-link-active-bg: var(--primary-bg-subtle);
+    --nav-link-justify: flex-start;
+    --nav-link-padding-y: .75rem;
+    --nav-link-gap: .75rem;
+  }
+
+  // Pagination: separate round buttons
+  .pagination {
+    gap: .25rem;
+
+    .page-link {
+      justify-content: center;
+      min-width: var(--pagination-min-height);
+      margin: 0;
+      border-color: transparent;
+      border-radius: var(--btn-shape);
+    }
+  }
+}

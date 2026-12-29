@@ -1,0 +1,495 @@
+// Options
+//
+// Everything here can be set with `@use "bytic-bootstrap-materialize/scss/materialize" with (...)`.
+// Maps are merged over the Material defaults, so pass only the keys you want to change.
+// Bootstrap's other options ($spacers, $breakpoints, $enable-*, ...) are accepted too.
+
+@use "sass:map";
+@use "functions" as *;
+
+// Theme colors
+$primary:   #1976d2 !default;
+$secondary: #546e7a !default;
+$accent:    #5e35b1 !default;
+$success:   #2e7d32 !default;
+$danger:    #d32f2f !default;
+$warning:   #ffb300 !default;
+$info:      #00838f !default;
+
+$theme-colors: () !default;
+$theme-colors: map.deep-merge(
+  (
+    "primary": theme-from-color("primary", $primary),
+    "accent": theme-from-color("accent", $accent),
+    "success": theme-from-color("success", $success),
+    "danger": theme-from-color("danger", $danger),
+    "warning": theme-from-color("warning", $warning),
+    "info": theme-from-color("info", $info),
+    "secondary": theme-from-color("secondary", $secondary),
+  ),
+  $theme-colors
+);
+
+// Surfaces: a tinted page, with white (or raised dark) surfaces on top
+$theme-bgs: () !default;
+$theme-bgs: map.merge(
+  (
+    "body": light-dark(var(--gray-025), var(--gray-975)),
+    "surface": light-dark(var(--white), var(--gray-950)),
+    // Things that float: menus, dialogs, elevated cards. Shadows barely show in dark mode, so the tone changes.
+    "raised": light-dark(var(--white), var(--gray-900)),
+    "1": light-dark(var(--gray-050), var(--gray-900)),
+    "2": light-dark(color-mix(in oklch, var(--gray-050), var(--gray-100)), color-mix(in oklch, var(--gray-900), var(--gray-800))),
+    "3": light-dark(var(--gray-100), var(--gray-800)),
+    "4": light-dark(var(--gray-200), var(--gray-700)),
+  ),
+  $theme-bgs
+);
+
+$theme-fgs: () !default;
+$theme-fgs: map.merge(
+  (
+    "3": light-dark(var(--gray-600), var(--gray-400)),
+  ),
+  $theme-fgs
+);
+
+// Elevation: `null` is the plain `.shadow` class
+$shadows: () !default;
+$shadows: map.merge(
+  (
+    null: elevation("0 .25rem .5rem .125rem", "0 .0625rem .1875rem", .1, .18),
+    xs: elevation("0 .0625rem .125rem", "0 .0625rem .1875rem .0625rem"),
+    sm: elevation("0 .0625rem .125rem", "0 .125rem .375rem .125rem"),
+    lg: elevation("0 .375rem .625rem .25rem", "0 .125rem .1875rem", .1, .18),
+    xl: elevation("0 .5rem 1rem .375rem", "0 .25rem .25rem", .1, .18),
+    inset: none,
+  ),
+  $shadows
+);
+
+// Global tokens
+$root-tokens: () !default;
+$root-tokens: map.merge(
+  (
+    --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
+    --font-mono: "'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
+
+    --link-decoration: none,
+    --link-color: var(--primary-fg),
+
+    // Outline of form controls; at least 3:1 against surfaces
+    --outline-color: light-dark(var(--gray-500), var(--gray-500)),
+
+    // Shapes
+    --btn-shape: var(--radius-pill),
+    --card-shape: var(--radius-9),
+    --dialog-shape: 1.75rem,
+
+    // Motion
+    --motion-standard: cubic-bezier(.2, 0, 0, 1),
+    --motion-emphasized: cubic-bezier(.05, .7, .1, 1),
+    --control-transition-timing: var(--motion-standard),
+    --transition-timing-overlay: var(--motion-emphasized),
+
+    --ripple-opacity: .14,
+    --ripple-duration: .5s,
+
+    --focus-ring-offset: 2px,
+
+    --control-checked-bg: var(--primary-bg),
+    --control-active-bg: var(--primary-bg),
+
+    --btn-input-bg: var(--bg-surface),
+    --btn-input-min-height: 2.5rem,
+    --btn-input-padding-x: .875rem,
+    --btn-input-lg-min-height: 3rem,
+    --btn-input-lg-padding-x: 1.125rem,
+    --btn-input-lg-border-radius: var(--radius-5),
+  ),
+  $root-tokens
+);
+
+// Buttons
+$button-tokens: () !default;
+$button-tokens: map.merge(
+  (
+    --btn-padding-x: 1.25rem,
+    --btn-font-weight: var(--font-weight-medium),
+    --btn-border-radius: var(--btn-shape),
+    --btn-transition-duration: .2s,
+    --btn-transition-timing: var(--motion-standard),
+  ),
+  $button-tokens
+);
+
+$button-variants: () !default;
+$button-variants: map.merge(
+  (
+    // Outlined buttons get a tint on hover instead of filling up
+    "outline": (
+      "base": ("bg": "transparent", "color": "fg", "border-color": "border"),
+      "hover": ("bg": "bg-subtle", "color": "fg-emphasis", "border-color": "border"),
+      "active": ("bg": "bg-subtle", "color": "fg-emphasis", "border-color": "border"),
+    ),
+    "subtle": (
+      "base": ("bg": "bg-subtle", "color": "fg-emphasis", "border-color": "transparent"),
+      "hover": ("bg": ("bg-muted", "bg-subtle"), "color": "fg-emphasis", "border-color": "transparent"),
+      "active": ("bg": "bg-muted", "color": "fg-emphasis", "border-color": "transparent"),
+    ),
+  ),
+  $button-variants
+);
+
+// Forms
+$-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237c8794' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+$form-control-tokens: () !default;
+$form-control-tokens: map.merge(
+  (
+    --control-border-color: var(--outline-color),
+    --control-box-shadow: none,
+    // One gray that shows on light and dark: Bootstrap swaps the arrow only for
+    // `data-bs-theme`, not when dark mode comes from the system setting
+    --control-select-bg: #{$-select-arrow},
+    --control-select-bg-dark: #{$-select-arrow},
+    --control-disabled-border-color: var(--border-color),
+  ),
+  $form-control-tokens
+);
+
+$form-floating-tokens: () !default;
+$form-floating-tokens: map.merge(
+  (
+    --form-floating-height: 3.5rem,
+    --form-floating-padding-x: 1rem,
+    --form-floating-input-padding-t: 1.625rem,
+    --form-floating-input-padding-b: .375rem,
+    --form-floating-label-opacity: 75%,
+    --form-floating-label-transform: translate(.25rem, -.75rem) scale(.75),
+    --form-floating-transition-duration: .15s,
+    --form-floating-transition-timing: var(--motion-standard),
+  ),
+  $form-floating-tokens
+);
+
+$input-group-addon-tokens: () !default;
+$input-group-addon-tokens: map.merge(
+  (
+    --input-group-addon-color: var(--fg-2),
+    --input-group-addon-bg: var(--bg-1),
+    --input-group-addon-border-color: var(--outline-color),
+  ),
+  $input-group-addon-tokens
+);
+
+$check-tokens: () !default;
+$check-tokens: map.merge(
+  (
+    --check-bg: transparent,
+    --check-border-color: var(--outline-color),
+    --check-border-radius: .25rem,
+  ),
+  $check-tokens
+);
+
+$radio-tokens: () !default;
+$radio-tokens: map.merge(
+  (
+    --radio-bg: transparent,
+    --radio-border-color: var(--outline-color),
+  ),
+  $radio-tokens
+);
+
+$switch-tokens: () !default;
+$switch-tokens: map.merge(
+  (
+    --switch-height: 1.75rem,
+    --switch-width: calc(var(--switch-height) * 1.625),
+    --switch-margin-block: -.125rem,
+    --switch-border-width: 2px,
+    --switch-border-color: var(--outline-color),
+    --switch-indicator-bg: var(--outline-color),
+    --switch-checked-indicator-bg: var(--primary-contrast),
+    --switch-transition-duration: .2s,
+  ),
+  $switch-tokens
+);
+
+$range-tokens: () !default;
+$range-tokens: map.merge(
+  (
+    --range-track-height: .375rem,
+    --range-track-bg: var(--primary-bg-muted),
+    --range-track-fill-bg: var(--theme-bg, var(--primary-bg)),
+    --range-track-box-shadow: none,
+    --range-thumb-width: 1.25rem,
+    --range-thumb-bg: var(--theme-bg, var(--primary-bg)),
+    --range-thumb-border: 0,
+    --range-thumb-box-shadow: var(--box-shadow-xs),
+  ),
+  $range-tokens
+);
+
+// Components
+$accordion-tokens: () !default;
+$accordion-tokens: map.merge(
+  (
+    --accordion-bg: var(--bg-surface),
+    --accordion-btn-bg: var(--bg-surface),
+    --accordion-btn-color: var(--fg-body),
+    --accordion-active-bg: var(--primary-bg-subtle),
+    --accordion-active-color: var(--primary-fg-emphasis),
+  ),
+  $accordion-tokens
+);
+
+$alert-tokens: () !default;
+$alert-tokens: map.merge(
+  (
+    --alert-bg: var(--bg-2),
+    --alert-border-radius: var(--card-shape),
+  ),
+  $alert-tokens
+);
+
+$card-tokens: () !default;
+$card-tokens: map.merge(
+  (
+    --card-bg: var(--bg-surface),
+    --card-border-radius: var(--card-shape),
+    --card-cap-bg: transparent,
+    --card-cap-padding-y: var(--spacer-4),
+    --card-cap-padding-x: var(--card-spacer-x),
+  ),
+  $card-tokens
+);
+
+$btn-close-tokens: () !default;
+$btn-close-tokens: map.merge(
+  (
+    --btn-close-size: 1.5rem,
+    --btn-close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath fill='none' stroke='black' stroke-linecap='round' stroke-width='2' d='m6 6 12 12M18 6 6 18'/%3e%3c/svg%3e"),
+    --btn-close-opacity: .7,
+    --btn-close-hover-opacity: 1,
+    --btn-close-focus-opacity: 1,
+  ),
+  $btn-close-tokens
+);
+
+$chip-tokens: () !default;
+$chip-tokens: map.merge(
+  (
+    --chip-height: 2rem,
+    --chip-padding-x: .75rem,
+    --chip-gap: .5rem,
+    --chip-border-radius: var(--radius-5),
+  ),
+  $chip-tokens
+);
+
+$dialog-tokens: () !default;
+$dialog-tokens: map.merge(
+  (
+    --dialog-bg: var(--bg-raised),
+    --dialog-padding: 1.5rem,
+    --dialog-border-width: 0px,
+    --dialog-border-radius: var(--dialog-shape),
+    --dialog-backdrop-bg: rgb(0 0 0 / 40%),
+    --dialog-backdrop-blur: 0px,
+    --dialog-header-padding: 1.5rem 1.5rem 0,
+    --dialog-header-border-width: 0px,
+    --dialog-footer-padding: 0 1.5rem 1.5rem,
+    --dialog-footer-border-width: 0px,
+  ),
+  $dialog-tokens
+);
+
+$drawer-tokens: () !default;
+$drawer-tokens: map.merge(
+  (
+    --drawer-bg: var(--bg-raised),
+    --drawer-width: 360px,
+    --drawer-padding-x: 1.5rem,
+    --drawer-padding-y: 1.25rem,
+    --drawer-border-width: 0px,
+    --drawer-border-radius: var(--dialog-shape),
+  ),
+  $drawer-tokens
+);
+
+$drawer-backdrop-tokens: () !default;
+$drawer-backdrop-tokens: map.merge(
+  (
+    --drawer-backdrop-bg: #000,
+    --drawer-backdrop-opacity: 40%,
+    --drawer-backdrop-blur: 0px,
+  ),
+  $drawer-backdrop-tokens
+);
+
+$list-group-tokens: () !default;
+$list-group-tokens: map.merge(
+  (
+    --list-group-bg: var(--bg-surface),
+    --list-group-disabled-bg: var(--bg-surface),
+    --list-group-border-radius: var(--radius-7),
+    --list-group-item-padding-y: var(--spacer-4),
+    --list-group-active-color: var(--primary-fg-emphasis),
+    --list-group-active-bg: var(--primary-bg-subtle),
+    --list-group-active-border-color: var(--primary-border),
+  ),
+  $list-group-tokens
+);
+
+$menu-tokens: () !default;
+$menu-tokens: map.merge(
+  (
+    --menu-bg: var(--bg-raised),
+    --menu-min-width: 12rem,
+    --menu-padding-x: .375rem,
+    --menu-padding-y: .375rem,
+    --menu-border-color: transparent,
+    --menu-box-shadow: var(--box-shadow),
+    --menu-item-padding-y: .5rem,
+    --menu-item-hover-bg: var(--bg-2),
+    --menu-item-focus-color: var(--primary-contrast),
+    --menu-item-focus-bg: var(--primary-bg),
+    --menu-item-active-color: var(--primary-fg-emphasis),
+    --menu-item-active-bg: var(--primary-bg-subtle),
+  ),
+  $menu-tokens
+);
+
+$nav-tokens: () !default;
+$nav-tokens: map.merge(
+  (
+    --nav-link-padding-x: 1rem,
+    --nav-link-padding-y: .5rem,
+    --nav-link-font-weight: var(--font-weight-medium),
+    --nav-link-active-color: var(--primary-fg-emphasis),
+    --nav-link-active-bg: var(--primary-bg-subtle),
+  ),
+  $nav-tokens
+);
+
+$nav-tabs-tokens: () !default;
+$nav-tabs-tokens: map.merge(
+  (
+    --nav-tabs-link-hover-border-color: transparent,
+    --nav-tabs-link-active-color: var(--theme-fg, var(--primary-fg)),
+    --nav-tabs-link-active-bg: transparent,
+    --nav-tabs-link-active-border-color: transparent,
+  ),
+  $nav-tabs-tokens
+);
+
+$nav-pills-tokens: () !default;
+$nav-pills-tokens: map.merge(
+  (
+    --nav-pills-bg: var(--bg-2),
+  ),
+  $nav-pills-tokens
+);
+
+$pagination-tokens: () !default;
+$pagination-tokens: map.merge(
+  (
+    --pagination-bg: transparent,
+    --pagination-color: var(--fg-2),
+    --pagination-hover-color: var(--fg-body),
+    --pagination-hover-bg: var(--bg-2),
+    --pagination-disabled-bg: transparent,
+  ),
+  $pagination-tokens
+);
+
+$popover-tokens: () !default;
+$popover-tokens: map.merge(
+  (
+    --popover-bg: var(--bg-raised),
+    --popover-header-bg: transparent,
+  ),
+  $popover-tokens
+);
+
+$progress-tokens: () !default;
+$progress-tokens: map.merge(
+  (
+    --progress-height: .5rem,
+    --progress-bg: var(--primary-bg-muted),
+    --progress-border-radius: var(--radius-pill),
+    --progress-box-shadow: none,
+    --progress-bar-color: var(--primary-contrast),
+  ),
+  $progress-tokens
+);
+
+$table-tokens: () !default;
+$table-tokens: map.merge(
+  (
+    --table-bg: transparent,
+    --table-cell-padding-y: .75rem,
+    --table-cell-padding-x: 1rem,
+    --table-group-separator-color: var(--border-color),
+  ),
+  $table-tokens
+);
+
+$toast-tokens: () !default;
+$toast-tokens: map.merge(
+  (
+    --toast-bg: var(--bg-raised),
+    --toast-header-bg: transparent,
+    --toast-border-color: transparent,
+  ),
+  $toast-tokens
+);
+
+$tooltip-tokens: () !default;
+$tooltip-tokens: map.merge(
+  (
+    --tooltip-font-size: var(--font-size-xs),
+    --tooltip-opacity: 1,
+  ),
+  $tooltip-tokens
+);
+
+// Material additions
+
+// Material 3 type scale: (size, line height, weight, letter spacing)
+$type-scale: () !default;
+$type-scale: map.merge(
+  (
+    "display-lg": (3.5625rem, 4rem, 400, -.015625rem),
+    "display-md": (2.8125rem, 3.25rem, 400, 0),
+    "display-sm": (2.25rem, 2.75rem, 400, 0),
+    "headline-lg": (2rem, 2.5rem, 400, 0),
+    "headline-md": (1.75rem, 2.25rem, 400, 0),
+    "headline-sm": (1.5rem, 2rem, 400, 0),
+    "title-lg": (1.375rem, 1.75rem, 400, 0),
+    "title-md": (1rem, 1.5rem, 500, .009375rem),
+    "title-sm": (.875rem, 1.25rem, 500, .00625rem),
+    "body-lg": (1rem, 1.5rem, 400, .03125rem),
+    "body-md": (.875rem, 1.25rem, 400, .015625rem),
+    "body-sm": (.75rem, 1rem, 400, .025rem),
+    "label-lg": (.875rem, 1.25rem, 500, .00625rem),
+    "label-md": (.75rem, 1rem, 500, .03125rem),
+    "label-sm": (.6875rem, 1rem, 500, .03125rem),
+  ),
+  $type-scale
+);
+
+// `.elevation-0` to `.elevation-5`
+$elevations: (
+  0: none,
+  1: map.get($shadows, xs),
+  2: map.get($shadows, sm),
+  3: map.get($shadows, null),
+  4: map.get($shadows, lg),
+  5: map.get($shadows, xl),
+) !default;
+
+// `.line-clamp-1` up to this number
+$line-clamps: 6 !default;

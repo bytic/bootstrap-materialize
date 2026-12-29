@@ -1,0 +1,136 @@
+// Labels that must be in their floated position
+$-floated: ":has(~ .form-control:is(:focus, :not(:placeholder-shown), select, [type='date'], [type='month'], [type='week'], [type='time'], [type='datetime-local']))";
+
+@layer custom {
+  // Text fields: the outline itself thickens and takes the primary color on focus
+  .form-control {
+    &:hover:not(:disabled, :focus, :focus-within) {
+      --control-border-color: var(--control-state-color, var(--fg-2));
+    }
+
+    &:focus-visible,
+    &:focus-within {
+      outline: 2px solid var(--control-state-color, var(--primary-bg));
+      outline-offset: -2px;
+    }
+
+    &.is-invalid { --control-state-color: var(--danger-fg); }
+    &.is-valid { --control-state-color: var(--success-fg); }
+    &.is-invalid,
+    &.is-valid { --control-border-color: var(--control-state-color); }
+  }
+
+  [data-bs-validate] .form-control:user-invalid {
+    --control-state-color: var(--danger-fg);
+    --control-border-color: var(--control-state-color);
+  }
+
+  // Filled and underline styles: only the bottom edge is drawn
+  .form-control-filled,
+  .form-control-underline {
+    border-color: transparent;
+    border-block-end-color: var(--control-border-color);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+
+    &:focus-visible,
+    &:focus-within {
+      outline-color: transparent; // still visible in forced colors mode
+      box-shadow: inset 0 -2px 0 var(--control-state-color, var(--primary-bg));
+    }
+  }
+
+  .form-control-filled { --control-bg: var(--bg-2); }
+
+  .form-control-underline {
+    --control-bg: transparent;
+    padding-inline-start: 0;
+    border-radius: 0;
+  }
+
+  // Floating labels
+  .form-floating {
+    > label { transform-origin: 0 50%; }
+    > label:has(~ .form-control:focus) { color: var(--primary-fg); }
+    > label:has(~ .form-control.is-invalid) { color: var(--danger-fg); }
+    > label:has(~ .form-control-filled) { --form-floating-label-bg: transparent; }
+  }
+
+  // The label moves into the outline
+  .form-floating-outlined {
+    --form-floating-input-padding-t: 1rem;
+    --form-floating-input-padding-b: 1rem;
+
+    > label {
+      inset-block-start: 1rem;
+      inset-inline-start: calc(var(--form-floating-padding-x) - .25rem);
+      max-width: calc(100% - var(--form-floating-padding-x) * 2);
+      height: 1.5rem;
+      padding: 0 .25rem;
+      line-height: 1.5rem;
+      border: 0;
+    }
+
+    > label#{$-floated} {
+      background-color: var(--form-floating-label-bg);
+      transform: translateY(-1.75rem) scale(.75);
+    }
+
+    > label:has(~ textarea)::after { content: none; }
+  }
+
+  // Check marks and radios
+  .check,
+  .radio { border-width: 2px; }
+
+  .check::before { inset: -2px; }
+
+  .radio {
+    &::before { inset: calc(var(--radio-size) * .25 - 2px); }
+
+    &:checked {
+      color: var(--theme-bg, var(--radio-checked-bg));
+      background-color: transparent;
+    }
+  }
+
+  // Switches: the thumb grows when the switch turns on
+  .switch {
+    --switch-indicator-width: calc(var(--switch-height) * .5);
+    --switch-indicator-height: calc(var(--switch-height) * .5);
+
+    box-shadow: none;
+
+    &::before {
+      inset-inline-start: calc(var(--switch-height) * .25 - var(--switch-border-width));
+      background-color: var(--switch-indicator-bg);
+      box-shadow: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-property: inset-inline-start, width, height, background-color;
+        transition-duration: var(--switch-transition-duration);
+        transition-timing-function: var(--switch-transition-timing);
+      }
+    }
+
+    &:has(input:checked) {
+      --switch-indicator-width: calc(var(--switch-height) * .72);
+      --switch-indicator-height: calc(var(--switch-height) * .72);
+
+      &::before {
+        inset-inline-start: calc(100% - var(--switch-indicator-width) - var(--switch-height) * .14 + var(--switch-border-width));
+        background-color: var(--theme-contrast, var(--switch-checked-indicator-bg));
+      }
+    }
+  }
+
+  .switch-sm {
+    --switch-height: 1.25rem;
+    --switch-margin-block: .125rem;
+  }
+
+  .switch-lg {
+    --switch-height: 2rem;
+    --switch-margin-block: 0;
+  }
+}

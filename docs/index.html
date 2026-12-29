@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Materialize 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../dist/css/materialize.css">
+  <link rel="stylesheet" href="docs.css">
+  <script type="module" src="docs.js"></script>
+</head>
+<body>
+  <header class="docs-bar">
+    <strong class="typography-title-lg">Bootstrap Materialize <span class="badge badge-subtle theme-primary">6.0</span></strong>
+    <label class="docs-brand">Brand color <input type="color" class="form-control form-control-color" id="brand" value="#1976d2"></label>
+    <button type="button" class="btn-text theme-primary btn-icon" id="mode" aria-label="Switch between light and dark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></button>
+  </header>
+  <div class="docs-layout">
+    <nav class="docs-nav nav nav-pills nav-pills-vertical" aria-label="Sections">
+        <a class="nav-link" href="#foundation">Color and elevation</a>
+        <a class="nav-link" href="#typography">Typography</a>
+        <a class="nav-link" href="#buttons">Buttons</a>
+        <a class="nav-link" href="#forms">Forms</a>
+        <a class="nav-link" href="#cards">Cards</a>
+        <a class="nav-link" href="#navigation">Navigation</a>
+        <a class="nav-link" href="#overlays">Overlays</a>
+        <a class="nav-link" href="#feedback">Feedback</a>
+        <a class="nav-link" href="#data">Data</a>
+    </nav>
+    <main>
+      <section id="foundation" class="demo">
+        <h2 class="typography-headline-md mb-1">Color and elevation</h2>
+        <p class="fg-3 mb-7">Every theme color is derived from one value. Try another brand color in the top bar.</p>
+        <h3 class="typography-title-sm fg-3">Theme colors</h3>
+        <div class="demo-row">
+          <div class="swatch theme-primary"><span>Primary</span><span>Subtle</span></div>
+          <div class="swatch theme-accent"><span>Accent</span><span>Subtle</span></div>
+          <div class="swatch theme-secondary"><span>Secondary</span><span>Subtle</span></div>
+          <div class="swatch theme-success"><span>Success</span><span>Subtle</span></div>
+          <div class="swatch theme-danger"><span>Danger</span><span>Subtle</span></div>
+          <div class="swatch theme-warning"><span>Warning</span><span>Subtle</span></div>
+          <div class="swatch theme-info"><span>Info</span><span>Subtle</span></div>
+          <div class="swatch theme-inverse"><span>Inverse</span><span>Subtle</span></div>
+        </div>
+        <h3 class="typography-title-sm fg-3">Elevation</h3>
+        <div class="demo-row">
+          <div class="level elevation-0">0</div>
+          <div class="level elevation-1">1</div>
+          <div class="level elevation-2">2</div>
+          <div class="level elevation-3">3</div>
+          <div class="level elevation-4">4</div>
+          <div class="level elevation-5">5</div>
+        </div>
+      </section>
+
+      <section id="typography" class="demo">
+        <h2 class="typography-headline-md mb-1">Typography</h2>
+        <p class="fg-3 mb-7">The Material 3 type scale, as utility classes.</p>
+        <p class="typography-display-sm mb-5">Display small</p>
+        <p class="typography-headline-lg mb-5">Headline large</p>
+        <p class="typography-headline-sm mb-5">Headline small</p>
+        <p class="typography-title-lg mb-5">Title large</p>
+        <p class="typography-title-md mb-5">Title medium</p>
+        <p class="typography-body-lg mb-5">Body large. Most reading text uses this size.</p>
+        <p class="typography-body-md mb-5">Body medium. For supporting text next to a title.</p>
+        <p class="typography-label-lg mb-5">Label large</p>
+      </section>
+
+      <section id="buttons" class="demo">
+        <h2 class="typography-headline-md mb-1">Buttons</h2>
+        <p class="fg-3 mb-7">A variant class sets the style, a theme class sets the color.</p>
+        <h3 class="typography-title-sm fg-3">Solid</h3>
+        <div class="demo-row">
+          <button type="button" class="btn-solid theme-primary">Primary</button>
+          <button type="button" class="btn-solid theme-accent">Accent</button>
+          <button type="button" class="btn-solid theme-secondary">Secondary</button>
+          <button type="button" class="btn-solid theme-success">Success</button>
+          <button type="button" class="btn-solid theme-danger">Danger</button>
+          <button type="button" class="btn-solid theme-warning">Warning</button>
+          <button type="button" class="btn-solid theme-info">Info</button>
+          <button type="button" class="btn-solid theme-inverse">Inverse</button>
+        </div>
+        <h3 class="typography-title-sm fg-3">Subtle</h3>
+        <div class="demo-row">
+          <button type="button" class="btn-subtle theme-primary">Primary</button>
+          <button type="button" class="btn-subtle theme-accent">Accent</button>
+          <button type="button" class="btn-subtle theme-secondary">Secondary</button>
+          <button type="button" class="btn-subtle theme-success">Success</button>
+          <button type="button" class="btn-subtle theme-danger">Danger</button>
+          <button type="button" class="btn-subtle theme-warning">Warning</button>
+          <button type="button" class="btn-subtle theme-info">Info</button>
+          <button type="button" class="btn-subtle theme-inverse">Inverse</button>
+        </div>
+        <h3 class="typography-title-sm fg-3">Outline</h3>
+        <div class="demo-row">
+          <button type="button" class="btn-outline theme-primary">Primary</button>
+          <button type="button" class="btn-outline theme-accent">Accent</button>
+          <button type="button" class="btn-outline theme-secondary">Secondary</button>
+          <button type="button" class="btn-outline theme-success">Success</button>
+          <button type="button" class="btn-outline theme-danger">Danger</button>
+          <button type="button" class="btn-outline theme-warning">Warning</button>
+          <button type="button" class="btn-outline theme-info">Info</button>
+          <button type="button" class="btn-outline theme-inverse">Inverse</button>
+        </div>
+        <h3 class="typography-title-sm fg-3">Text</h3>
+        <div class="demo-row">
+          <button type="button" class="btn-text theme-primary">Primary</button>
+          <button type="button" class="btn-text theme-accent">Accent</button>
+          <button type="button" class="btn-text theme-secondary">Secondary</button>
+          <button type="button" class="btn-text theme-success">Success</button>
+          <button type="button" class="btn-text theme-danger">Danger</button>
+          <button type="button" class="btn-text theme-warning">Warning</button>
+          <button type="button" class="btn-text theme-info">Info</button>
+          <button type="button" class="btn-text theme-inverse">Inverse</button>
+        </div>
+        <h3 class="typography-title-sm fg-3">Raised, sizes and states</h3>
+        <div class="demo-row">
+          <button type="button" class="btn-solid theme-primary btn-raised">Raised</button>
+          <button type="button" class="btn-solid theme-primary btn-lg">Large</button>
+          <button type="button" class="btn-solid theme-primary btn-sm">Small</button>
+          <button type="button" class="btn-solid theme-primary btn-xs">Extra small</button>
+          <button type="button" class="btn-solid theme-primary" disabled>Disabled</button>
+          <button type="button" class="btn-solid theme-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 17 7-17 7 3-7zM7 12h7"/></svg> With icon</button>
+          <button type="button" class="btn-subtle theme-primary btn-icon" aria-label="Edit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
+        </div>
+        <h3 class="typography-title-sm fg-3">Floating action buttons and groups</h3>
+        <div class="demo-row">
+          <button type="button" class="btn-subtle theme-primary btn-fab" aria-label="Add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn-solid theme-primary btn-fab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></svg> Compose</button>
+          <div class="btn-group" role="group" aria-label="View">
+              <label class="btn-check btn-outline theme-primary"><input type="radio" name="view" checked> Day</label>
+              <label class="btn-check btn-outline theme-primary"><input type="radio" name="view"> Week</label>
+              <label class="btn-check btn-outline theme-primary"><input type="radio" name="view"> Month</label>
+            </div>
+        </div>
+      </section>
+
+      <section id="forms" class="demo">
+        <h2 class="typography-headline-md mb-1">Forms</h2>
+        <p class="fg-3 mb-7">Outlined, filled and underline fields, with or without floating labels.</p>
+        <div class="demo-grid">
+          <div class="vstack gap-7">
+            <div class="form-floating form-floating-outlined">
+              <label for="out1">Full name</label>
+              <input type="text" class="form-control " id="out1" placeholder="Full name" value="Ana Pop">
+            </div>
+            <div class="form-floating form-floating-outlined">
+              <label for="out2">City</label>
+              <input type="text" class="form-control " id="out2" placeholder="City" value="">
+            </div>
+            <div class="form-floating ">
+              <label for="fil1">Email</label>
+              <input type="text" class="form-control form-control-filled" id="fil1" placeholder="Email" value="ana@example.com">
+            </div>
+            <div class="form-floating ">
+              <label for="fil2">Phone</label>
+              <input type="text" class="form-control form-control-filled" id="fil2" placeholder="Phone" value="">
+            </div>
+            <div class="form-floating form-floating-outlined">
+              <label for="sel1">Country</label>
+              <select class="form-control" id="sel1"><option>Romania</option><option>Moldova</option></select>
+            </div>
+          </div>
+          <div class="vstack gap-7">
+            <div class="form-field">
+              <label class="form-label" for="std1">Standard field</label>
+              <input type="text" class="form-control" id="std1" placeholder="Placeholder">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="und1">Underline field</label>
+              <input type="text" class="form-control form-control-underline" id="und1" placeholder="Placeholder">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inv1">With an error</label>
+              <input type="text" class="form-control is-invalid" id="inv1" value="not-an-email" aria-describedby="inv1-error">
+              <div class="invalid-feedback" id="inv1-error">Enter a valid email address.</div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="grp1">Input group</label>
+              <div class="input-group">
+                <span class="input-group-text">RON</span>
+                <input type="text" class="form-control" id="grp1" value="250">
+                <button class="btn-solid theme-primary" type="button">Pay</button>
+              </div>
+            </div>
+          </div>
+          <div class="vstack gap-5">
+            <div class="form-field"><input class="check" type="checkbox" id="c1" checked><label for="c1">Checked</label></div>
+            <div class="form-field"><input class="check" type="checkbox" id="c2"><label for="c2">Not checked</label></div>
+            <div class="form-field"><input class="check" type="checkbox" id="c3" disabled><label for="c3">Disabled</label></div>
+            <div class="form-field"><input class="radio" type="radio" name="r" id="r1" checked><label for="r1">Option one</label></div>
+            <div class="form-field"><input class="radio" type="radio" name="r" id="r2"><label for="r2">Option two</label></div>
+            <div class="form-field"><div class="switch"><input type="checkbox" role="switch" id="s1" checked></div><label for="s1">Switch on</label></div>
+            <div class="form-field"><div class="switch"><input type="checkbox" role="switch" id="s2"></div><label for="s2">Switch off</label></div>
+            <div class="form-range"><input type="range" class="form-range-input" id="rng" value="60" aria-label="Volume"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cards" class="demo">
+        <h2 class="typography-headline-md mb-1">Cards</h2>
+        <p class="fg-3 mb-7">Three levels of emphasis.</p>
+        <div class="demo-grid">
+          <article class="card ">
+            <div class="card-body">
+              <h3 class="typography-title-lg">Outlined card</h3>
+              <p class="fg-3">The default. Quiet, good for long lists.</p>
+              <div class="hstack gap-3"><button type="button" class="btn-solid theme-primary">Register</button><button type="button" class="btn-text theme-primary">Details</button></div>
+            </div>
+          </article>
+          <article class="card card-elevated">
+            <div class="card-body">
+              <h3 class="typography-title-lg">Elevated card</h3>
+              <p class="fg-3">Lifted off the page with a soft shadow.</p>
+              <div class="hstack gap-3"><button type="button" class="btn-solid theme-primary">Register</button><button type="button" class="btn-text theme-primary">Details</button></div>
+            </div>
+          </article>
+          <article class="card card-filled">
+            <div class="card-body">
+              <h3 class="typography-title-lg">Filled card</h3>
+              <p class="fg-3">No border or shadow, only a tone.</p>
+              <div class="hstack gap-3"><button type="button" class="btn-solid theme-primary">Register</button><button type="button" class="btn-text theme-primary">Details</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="navigation" class="demo">
+        <h2 class="typography-headline-md mb-1">Navigation</h2>
+        <p class="fg-3 mb-7">Tabs, pills, breadcrumb and pagination.</p>
+        <div class="demo-grid demo-grid-2">
+          <div class="card">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-a" type="button" role="tab" aria-controls="tab-a" aria-selected="true">Overview</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-b" type="button" role="tab" aria-controls="tab-b" aria-selected="false">Results</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-c" type="button" role="tab" aria-controls="tab-c" aria-selected="false">Photos</button></li>
+            </ul>
+            <div class="tab-content p-7">
+              <div class="tab-pane active" id="tab-a" role="tabpanel" tabindex="0">The overview panel.</div>
+              <div class="tab-pane" id="tab-b" role="tabpanel" tabindex="0">The results panel.</div>
+              <div class="tab-pane" id="tab-c" role="tabpanel" tabindex="0">The photos panel.</div>
+            </div>
+          </div>
+          <div class="vstack gap-7 align-items-start">
+            <nav class="nav nav-pills" aria-label="Period"><a class="nav-link active" aria-current="page" href="#navigation">Today</a><a class="nav-link" href="#navigation">Week</a><a class="nav-link" href="#navigation">Month</a></nav>
+            <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#navigation">Home</a></li><li class="breadcrumb-divider"></li><li class="breadcrumb-item"><a class="breadcrumb-link" href="#navigation">Events</a></li><li class="breadcrumb-divider"></li><li class="breadcrumb-item active" aria-current="page"><span class="breadcrumb-link">Marathon</span></li></ol></nav>
+            <nav aria-label="Pages"><ul class="pagination"><li class="page-item disabled"><a class="page-link">Previous</a></li><li class="page-item"><a class="page-link" href="#navigation">1</a></li><li class="page-item active" aria-current="page"><a class="page-link" href="#navigation">2</a></li><li class="page-item"><a class="page-link" href="#navigation">3</a></li><li class="page-item"><a class="page-link" href="#navigation">Next</a></li></ul></nav>
+          </div>
+        </div>
+      </section>
+
+      <section id="overlays" class="demo">
+        <h2 class="typography-headline-md mb-1">Overlays</h2>
+        <p class="fg-3 mb-7">Menus, dialogs, drawers and messages.</p>
+        <h3 class="typography-title-sm fg-3">Open one</h3>
+        <div class="demo-row">
+          <div><button type="button" class="btn-outline theme-primary" data-bs-toggle="menu" aria-expanded="false">Menu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu"><a class="menu-item" href="#overlays"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></svg> Edit</a><a class="menu-item active" href="#overlays"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.5 5.2 5.7.8-4.1 4 1 5.7L12 17l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg> Favorite</a><hr class="menu-divider"><a class="menu-item" href="#overlays"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg> Delete</a></div></div>
+          <button type="button" class="btn-outline theme-primary" data-bs-toggle="dialog" data-bs-target="#demo-dialog">Dialog</button>
+          <button type="button" class="btn-outline theme-primary" data-bs-toggle="drawer" data-bs-target="#demo-drawer">Drawer</button>
+          <button type="button" class="btn-outline theme-primary" id="toast-button">Toast</button>
+          <button type="button" class="btn-outline theme-primary" data-bs-toggle="tooltip" data-bs-title="Saved for later">Tooltip</button>
+          <button type="button" class="btn-outline theme-primary" data-bs-toggle="popover" data-bs-title="Popover title" data-bs-content="A little more detail.">Popover</button>
+        </div>
+      </section>
+
+      <section id="feedback" class="demo">
+        <h2 class="typography-headline-md mb-1">Feedback</h2>
+        <p class="fg-3 mb-7">Alerts, badges, chips, progress and steps.</p>
+        <div class="vstack gap-4 mb-7">
+          <div class="alert theme-success" role="alert">Your registration is confirmed.</div>
+          <div class="alert theme-info" role="alert">Results are published at 18:00.</div>
+          <div class="alert theme-warning" role="alert">Registration closes tomorrow.</div>
+          <div class="alert theme-danger" role="alert">The payment did not go through.</div>
+        </div>
+        <h3 class="typography-title-sm fg-3">Badges and chips</h3>
+        <div class="demo-row">
+          <span class="badge theme-primary">Primary</span>
+          <span class="badge theme-accent">Accent</span>
+          <span class="badge theme-secondary">Secondary</span>
+          <span class="badge theme-success">Success</span>
+          <span class="badge theme-danger">Danger</span>
+          <span class="badge theme-warning">Warning</span>
+          <button type="button" class="chip theme-primary active">Selected</button>
+          <button type="button" class="chip">Filter</button>
+          <button type="button" class="chip theme-accent">Accent</button>
+        </div>
+        <h3 class="typography-title-sm fg-3">Progress</h3>
+        <div class="vstack gap-4 mb-7">
+          <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 40%"></div></div>
+          <div class="progress" role="progressbar" aria-label="Import" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 65%">65%</div></div>
+        </div>
+        <ol class="stepper stepper-horizontal"><li class="stepper-item active">Details</li><li class="stepper-item active">Payment</li><li class="stepper-item">Confirm</li></ol>
+      </section>
+
+      <section id="data" class="demo">
+        <h2 class="typography-headline-md mb-1">Data</h2>
+        <p class="fg-3 mb-7">Tables, lists and accordions.</p>
+        <div class="demo-grid demo-grid-2">
+          <div class="card">
+            <table class="table table-hover mb-0">
+              <thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><td>City marathon</td><td>12 Apr</td><td><span class="badge badge-subtle theme-success">Open</span></td></tr>
+                <tr><td>Trail run</td><td>3 May</td><td><span class="badge badge-subtle theme-warning">Few left</span></td></tr>
+                <tr><td>Night swim</td><td>21 Jun</td><td><span class="badge badge-subtle theme-danger">Full</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="list-group align-self-start"><a href="#data" class="list-group-item list-group-item-action active" aria-current="true">Selected item</a><a href="#data" class="list-group-item list-group-item-action">Second item</a><a href="#data" class="list-group-item list-group-item-action">Third item</a></div>
+        </div>
+        <div class="accordion mt-9">
+          <details class="accordion-item" name="faq" open><summary class="accordion-header">When can I collect my race kit?<svg class="icon accordion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accordion-body">The day before the race, from 10:00 to 20:00.</div></details>
+          <details class="accordion-item" name="faq"><summary class="accordion-header">Can I transfer my entry?<svg class="icon accordion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accordion-body">Yes, until one week before the race.</div></details>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog class="dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="dialog-header"><h2 class="dialog-title typography-headline-sm" id="demo-dialog-title">Cancel your registration?</h2></div>
+    <div class="dialog-body fg-3">Your place goes to the next person on the waiting list.</div>
+    <div class="dialog-footer"><button type="button" class="btn-text theme-primary" data-bs-dismiss="dialog">Keep it</button><button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog">Cancel registration</button></div>
+  </dialog>
+  <dialog class="drawer drawer-end" id="demo-drawer" aria-labelledby="demo-drawer-title">
+    <div class="drawer-header"><h2 class="drawer-title typography-title-lg" id="demo-drawer-title">Mailbox</h2><button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button></div>
+    <div class="drawer-body"><nav class="nav nav-pills nav-pills-vertical w-100" aria-label="Mailbox"><a class="nav-link active" href="#overlays"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4M4 13l3-8h10l3 8v6H4z"/></svg> Inbox</a><a class="nav-link" href="#overlays"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 17 7-17 7 3-7zM7 12h7"/></svg> Sent</a><a class="nav-link" href="#overlays"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg> Trash</a></nav></div>
+  </dialog>
+  <div class="toast-container position-fixed bottom-0 end-0 p-7"><div class="toast" id="demo-toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body">Your changes are saved.</div></div></div>
+</body>
+</html>

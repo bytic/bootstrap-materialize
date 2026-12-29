@@ -1,14 +1,76 @@
 @charset "UTF-8";
 
-@import "functions";
-@import 'mixins';
-@import "variables";
+// Material theme for Bootstrap 6, including Bootstrap itself.
+//
+//   @use "bytic-bootstrap-materialize/scss/materialize" with (
+//     $primary: #6750a4,
+//     $card-tokens: (--card-border-radius: .5rem),
+//   );
+//
+// Run the result through `bytic-bootstrap-materialize/postcss`, which adds the
+// `--bs-` prefix that Bootstrap's JavaScript expects.
 
-// Base CSS
-@import 'base';
+@forward "config";
+@use "config" as md;
 
-@import "bootstrap";
+@forward "bootstrap/scss/bootstrap" hide $btn-close-tokens, $theme-colors, $theme-bgs, $theme-fgs, $shadows, $root-tokens, $button-tokens, $button-variants, $form-control-tokens, $form-floating-tokens, $input-group-addon-tokens, $check-tokens, $radio-tokens, $switch-tokens, $range-tokens, $accordion-tokens, $alert-tokens, $card-tokens, $chip-tokens, $dialog-tokens, $drawer-tokens, $drawer-backdrop-tokens, $list-group-tokens, $menu-tokens, $nav-tokens, $nav-tabs-tokens, $nav-pills-tokens, $pagination-tokens, $popover-tokens, $progress-tokens, $table-tokens, $toast-tokens, $tooltip-tokens with (
+  $gray: oklch(60% .032 255) !default,
+  $enable-gradients: false !default,
+  $blue: #1976d2 !default,
+  $indigo: #3949ab !default,
+  $violet: #5e35b1 !default,
+  $purple: #8e24aa !default,
+  $pink: #d81b60 !default,
+  $red: #d32f2f !default,
+  $orange: #f57c00 !default,
+  $amber: #ffb300 !default,
+  $yellow: #fdd835 !default,
+  $lime: #7cb342 !default,
+  $green: #2e7d32 !default,
+  $teal: #00796b !default,
+  $cyan: #00838f !default,
+  $brown: #795548 !default,
 
-// Bootstrap MATERIAL components
-//@use "@material/textfield/mdc-text-field";
-@import "material";
+  $theme-colors: md.$theme-colors,
+  $theme-bgs: md.$theme-bgs,
+  $theme-fgs: md.$theme-fgs,
+  $shadows: md.$shadows,
+  $root-tokens: md.$root-tokens,
+  $button-tokens: md.$button-tokens,
+  $button-variants: md.$button-variants,
+  $form-control-tokens: md.$form-control-tokens,
+  $form-floating-tokens: md.$form-floating-tokens,
+  $input-group-addon-tokens: md.$input-group-addon-tokens,
+  $check-tokens: md.$check-tokens,
+  $radio-tokens: md.$radio-tokens,
+  $switch-tokens: md.$switch-tokens,
+  $range-tokens: md.$range-tokens,
+  $accordion-tokens: md.$accordion-tokens,
+  $alert-tokens: md.$alert-tokens,
+  $btn-close-tokens: md.$btn-close-tokens,
+  $card-tokens: md.$card-tokens,
+  $chip-tokens: md.$chip-tokens,
+  $dialog-tokens: md.$dialog-tokens,
+  $drawer-tokens: md.$drawer-tokens,
+  $drawer-backdrop-tokens: md.$drawer-backdrop-tokens,
+  $list-group-tokens: md.$list-group-tokens,
+  $menu-tokens: md.$menu-tokens,
+  $nav-tokens: md.$nav-tokens,
+  $nav-tabs-tokens: md.$nav-tabs-tokens,
+  $nav-pills-tokens: md.$nav-pills-tokens,
+  $pagination-tokens: md.$pagination-tokens,
+  $popover-tokens: md.$popover-tokens,
+  $progress-tokens: md.$progress-tokens,
+  $table-tokens: md.$table-tokens,
+  $toast-tokens: md.$toast-tokens,
+  $tooltip-tokens: md.$tooltip-tokens,
+);
+
+// Everything below lives in Bootstrap's `custom` cascade layer: it wins over
+// components, and utilities still win over it.
+@use "components/buttons";
+@use "components/forms";
+@use "components/nav";
+@use "components/surfaces";
+@use "components/ripple";
+@use "components/utilities";

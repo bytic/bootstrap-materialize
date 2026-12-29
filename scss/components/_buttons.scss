@@ -1,0 +1,44 @@
+@layer custom {
+  // Bootstrap resets radius and padding per size; keep the button shape and give pills room
+  .btn-xs { --btn-padding-x: .625rem; }
+  .btn-sm { --btn-padding-x: 1rem; }
+  .btn-lg { --btn-padding-x: 1.75rem; }
+
+  .btn-xs,
+  .btn-sm,
+  .btn-lg,
+  .btn-group-xs > [class*="btn-"],
+  .btn-group-sm > [class*="btn-"],
+  .btn-group-lg > [class*="btn-"] {
+    --btn-border-radius: var(--btn-shape);
+  }
+
+  // Next to an input, follow the input's shape
+  .input-group > [class*="btn-"] { --btn-border-radius: var(--radius-5); }
+
+  .btn-icon { --btn-padding-x: 0; }
+
+  // Raised: any variant, lifted off the page
+  .btn-raised {
+    box-shadow: var(--box-shadow-xs);
+
+    &:hover { box-shadow: var(--box-shadow-sm); }
+    &:active { box-shadow: var(--box-shadow-xs); }
+
+    &:disabled,
+    &.disabled { box-shadow: none; }
+  }
+
+  // Floating action button: `<button class="btn-subtle theme-primary btn-fab">`
+  .btn-fab {
+    --btn-min-height: 3.5rem;
+    --btn-padding-x: 1rem;
+    --btn-border-radius: 1rem;
+    --btn-gap: .75rem;
+
+    min-width: 3.5rem;
+    box-shadow: var(--box-shadow);
+
+    &:hover { box-shadow: var(--box-shadow-lg); }
+  }
+}
