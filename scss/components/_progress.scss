@@ -1,0 +1,97 @@
+@layer custom {
+  // Bars are thin, unless they carry a label
+  .progress:has(.progress-bar:not(:empty)) { --progress-height: 1.25rem; }
+
+  .progress-bar { border-radius: inherit; }
+
+  // Wavy: the done part is a moving wave, the rest a straight line
+  .progress-wavy {
+    --progress-height: .75rem;
+
+    align-items: center;
+    overflow: visible;
+    background-color: transparent;
+    border-radius: 0;
+
+    .progress-bar {
+      height: 100%;
+      mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3e%3cpath fill='none' stroke='black' stroke-width='4' d='M-10 6Q0 0 10 6T30 6T50 6'/%3e%3c/svg%3e") 0 50% / 2.5rem .75rem repeat-x;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: progress-wave 1.2s linear infinite;
+      }
+    }
+
+    &::after {
+      flex: 1;
+      height: .25rem;
+      margin-inline-start: .25rem;
+      content: "";
+      background-color: var(--progress-bg);
+      border-radius: var(--radius-pill);
+    }
+  }
+
+  @keyframes progress-wave {
+    to { mask-position: 2.5rem 50%; }
+  }
+
+  // Loading indicator: a shape that keeps changing, for waits of a few seconds
+  .loading-indicator {
+    --loading-size: 3rem;
+
+    display: inline-grid;
+    place-items: center;
+    width: var(--loading-size);
+    height: var(--loading-size);
+    color: var(--theme-fg, var(--primary-fg));
+
+    &::before {
+      width: 80%;
+      height: 80%;
+      content: "";
+      background-color: currentcolor;
+      clip-path: var(--shape-cookie);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation:
+          loading-shape 3.9s var(--motion-spatial-slow) infinite,
+          loading-turn 4.7s linear infinite;
+      }
+    }
+  }
+
+  .loading-indicator-sm { --loading-size: 1.5rem; }
+  .loading-indicator-lg { --loading-size: 5rem; }
+
+  .loading-indicator-contained {
+    color: var(--theme-fg-emphasis, var(--primary-fg-emphasis));
+    background-color: var(--theme-bg-subtle, var(--primary-bg-subtle));
+    border-radius: 50%;
+
+    &::before {
+      width: 66%;
+      height: 66%;
+    }
+  }
+
+  @keyframes loading-shape {
+    0%, 100% { clip-path: var(--shape-sunny); }
+    16.6% { clip-path: var(--shape-cookie); }
+    33.3% { clip-path: var(--shape-pentagon); }
+    50% { clip-path: var(--shape-oval); }
+    66.6% { clip-path: var(--shape-clover); }
+    83.3% { clip-path: var(--shape-flower); }
+  }
+
+  @keyframes loading-turn {
+    to { rotate: 1turn; }
+  }
+
+  // Forced colors mode drops background colors
+  @media (forced-colors: active) {
+    .loading-indicator::before { background-color: CanvasText; }
+    .progress-wavy .progress-bar { background-color: Highlight; }
+    .progress-wavy::after { background-color: CanvasText; }
+  }
+}

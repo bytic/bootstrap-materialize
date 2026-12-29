@@ -1,0 +1,20 @@
+@use "../config" as *;
+
+@layer root {
+  :root,
+  :host {
+    @each $name, $value in $shapes {
+      --shape-#{$name}: #{$value};
+    }
+  }
+}
+
+@layer utilities {
+  // For avatars, icons and photos. The element should be square.
+  @each $name, $value in $shapes {
+    .shape-#{$name} {
+      clip-path: var(--shape-#{$name});
+      border-radius: 0;
+    }
+  }
+}

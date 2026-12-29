@@ -1,0 +1,182 @@
+$-buttons: "[class*='btn-']:not(.btn-close, .btn-link, .btn-group)";
+
+@layer custom {
+  // Bootstrap resets the radius per size; keep the button shape and give pills room
+  .btn-xs { --btn-padding-x: .625rem; }
+  .btn-sm { --btn-padding-x: 1rem; }
+  .btn-lg { --btn-padding-x: 1.75rem; }
+  .btn-xl { --btn-padding-x: 2rem; }
+
+  @each $size in xs, sm, lg, xl {
+    .btn-#{$size},
+    .btn-group-#{$size} > #{$-buttons} {
+      --btn-border-radius: min(var(--btn-shape), var(--btn-min-height) * .5);
+    }
+  }
+
+  // Icons follow the text size
+  #{$-buttons} > svg {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .btn-icon { --btn-padding-x: 0; }
+
+  // Bootstrap darkens the text together with the background; keep it readable
+  .btn-solid {
+    --btn-hover-color: var(--theme-contrast);
+    --btn-active-color: var(--theme-contrast);
+  }
+
+  .btn-subtle { --btn-active-color: var(--theme-contrast); }
+
+  // Buttons get squarer while pressed
+  .btn-solid,
+  .btn-subtle,
+  .btn-outline,
+  .btn-text,
+  .btn-icon {
+    &:active { border-radius: min(var(--btn-shape), var(--btn-shape-pressed)); }
+  }
+
+  // Next to an input, follow the input's shape
+  .input-group > #{$-buttons} { --btn-border-radius: var(--radius-5); }
+
+  // Connected groups: a small gap, and the selected button turns into a pill
+  .btn-group:not(.btn-group-divider) {
+    gap: .125rem;
+
+    > #{$-buttons} { margin-inline-start: 0; }
+
+    > #{$-buttons}:not(:first-child) {
+      border-start-start-radius: var(--btn-shape-inner);
+      border-end-start-radius: var(--btn-shape-inner);
+    }
+
+    > #{$-buttons}:not(:last-child, :has(+ .menu)) {
+      border-start-end-radius: var(--btn-shape-inner);
+      border-end-end-radius: var(--btn-shape-inner);
+    }
+
+    > #{$-buttons}:is(.active, .show, :has(input:checked)) {
+      border-radius: var(--btn-border-radius) !important; // stylelint-disable-line declaration-no-important
+    }
+  }
+
+  // Split button: a group with an action and a menu trigger
+  .btn-split > .btn-icon {
+    min-width: var(--btn-min-height);
+
+    > svg {
+      transition: rotate var(--motion-spatial-fast-duration) var(--motion-spatial-fast);
+    }
+
+    &.show > svg { rotate: 180deg; }
+  }
+
+  // Raised: any variant, lifted off the page
+  .btn-raised {
+    box-shadow: var(--box-shadow-xs);
+
+    &:hover { box-shadow: var(--box-shadow-sm); }
+    &:active { box-shadow: var(--box-shadow-xs); }
+
+    &:disabled,
+    &.disabled { box-shadow: none; }
+  }
+
+  // Floating action button: `<button class="btn-subtle theme-primary btn-fab">`
+  .btn-fab {
+    --btn-min-height: 3.5rem;
+    --btn-padding-x: 1rem;
+    --btn-border-radius: 1rem;
+    --btn-gap: .75rem;
+
+    min-width: var(--btn-min-height);
+    box-shadow: var(--box-shadow);
+
+    > svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      transition: rotate var(--motion-spatial-fast-duration) var(--motion-spatial-fast);
+    }
+
+    &:hover { box-shadow: var(--box-shadow-lg); }
+    &:active { border-radius: 1.5rem; }
+
+    // With a menu: the plus turns into a cross and the button into a circle
+    &[data-bs-toggle="menu"].show {
+      border-radius: calc(var(--btn-min-height) * .5);
+
+      > svg { rotate: 135deg; }
+    }
+  }
+
+  .btn-fab-lg {
+    --btn-min-height: 5rem;
+    --btn-padding-x: 1.625rem;
+    --btn-border-radius: 1.25rem;
+    --btn-font-size: 1.375rem;
+
+    > svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  // Add to the `.menu` of a floating action button
+  .menu-fab {
+    --menu-bg: transparent;
+    --menu-box-shadow: none;
+    --menu-padding-x: 0;
+    --menu-padding-y: .25rem;
+    --menu-gap: .25rem;
+    --menu-font-size: 1rem;
+    --menu-item-padding-x: 1.5rem;
+    --menu-item-padding-y: 1rem;
+    --menu-item-gap: .75rem;
+    --menu-item-border-radius: var(--radius-pill);
+    --menu-item-color: var(--primary-fg-emphasis);
+    --menu-item-hover-color: var(--primary-fg-emphasis);
+    --menu-item-hover-bg: var(--primary-bg-muted);
+
+    align-items: flex-end;
+
+    .menu-item {
+      width: auto;
+      font-weight: var(--font-weight-medium);
+      box-shadow: var(--box-shadow-sm);
+
+      &:not(:hover, :focus-visible) { background-color: var(--primary-bg-subtle); }
+    }
+  }
+
+  // Toolbar: a pill that holds buttons
+  .toolbar {
+    display: inline-flex;
+    gap: .25rem;
+    align-items: center;
+    max-width: calc(100vw - 2rem);
+    padding: .5rem;
+    background-color: var(--bg-2);
+    border-radius: 2rem;
+  }
+
+  .toolbar-vibrant {
+    color: var(--primary-fg-emphasis);
+    background-color: var(--primary-bg-subtle);
+  }
+
+  .toolbar-vertical { flex-direction: column; }
+
+  .toolbar-floating {
+    position: fixed;
+    inset-block-end: 1rem;
+    inset-inline: 0;
+    z-index: var(--z-fixed);
+    width: fit-content;
+    margin-inline: auto;
+    box-shadow: var(--box-shadow);
+  }
+}

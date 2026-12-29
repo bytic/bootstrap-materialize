@@ -1,6 +1,64 @@
-@import "./material/functions";
+@use "sass:list";
+@use "sass:math";
 
-// from bootstrap node_module
-@import "bootstrap/scss/functions";
+// Text color that stays readable on `$color`, computed by the browser.
+// It has to run at runtime because the base color can change at runtime.
+@function auto-contrast($color) {
+  @return oklch(from #{$color} clamp(0, (.605 - l) * 1000, 1) 0 0);
+}
 
-@import "./base/functions/index";
+// Same hue as `$color`, moved to a fixed lightness. Fixed lightness steps are
+// what keeps contrast predictable, whatever brand color you pick.
+@function tone($color, $lightness, $chroma: 1) {
+  @return oklch(from #{$color} $lightness calc(c * #{$chroma}) h);
+}
+
+// The full Bootstrap theme color map, derived from one color.
+//
+// Everything refers to the `--{name}-base` custom property, so setting
+// `--bs-primary-base` on `:root` recolors every primary component with no Sass build.
+@function theme-from-color($name, $color) {
+  $base: var(--#{$name}-base);
+
+  @return (
+    "base": $color,
+    "fg": light-dark(oklch(from #{$base} min(l, .48) c h), tone($base, .82, .7)),
+    "fg-emphasis": light-dark(tone($base, .34, .8), tone($base, .91, .4)),
+    "bg": light-dark($base, tone($base, .8, .75)),
+    "bg-subtle": light-dark(tone($base, .935, .25), tone($base, .33, .45)),
+    "bg-muted": light-dark(tone($base, .885, .4), tone($base, .4, .55)),
+    "border": light-dark(tone($base, .8, .55), tone($base, .5, .6)),
+    "focus-ring": light-dark(tone($base, .6, .9), tone($base, .76, .8)),
+    "contrast": light-dark(auto-contrast($base), tone($base, .24, .5)),
+  );
+}
+
+// One Material shadow: a sharp key light plus a soft ambient light. The color
+// expression is Bootstrap's own, so `.shadow-primary` and `.shadow-opacity-*` still work.
+@function elevation($key, $ambient, $key-alpha: .16, $ambient-alpha: .1) {
+  @return #{
+    "#{$key} oklch(from var(--sc, var(--shadow-color)) l c h / calc(#{$key-alpha} * var(--shadow-strength) * var(--so, 1)))",
+    "#{$ambient} oklch(from var(--sc, var(--shadow-color)) l c h / calc(#{$ambient-alpha} * var(--shadow-strength) * var(--so, 1)))"
+  };
+}
+
+// A neutral that carries a hint of the brand hue, so surfaces follow the primary color
+@function neutral($lightness, $chroma) {
+  @return oklch(from var(--primary-base) $lightness min(c, #{$chroma}) h);
+}
+
+// A round Material shape as a polygon: a circle whose radius waves `$lobes` times by `$depth`.
+// All shapes have the same number of points, so they can morph into each other.
+@function shape($lobes, $depth, $height: 1) {
+  $points: ();
+
+  @for $i from 0 to 72 {
+    $angle: $i * 5deg;
+    $radius: 50% * (1 - $depth + $depth * math.cos($angle * $lobes));
+    $x: math.round((50% + $radius * math.sin($angle)) * 10) * .1;
+    $y: math.round((50% - $radius * math.cos($angle) * $height) * 10) * .1;
+    $points: list.append($points, $x $y, comma);
+  }
+
+  @return polygon(#{$points});
+}

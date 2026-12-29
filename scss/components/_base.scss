@@ -1,0 +1,58 @@
+@use "../config" as *;
+
+@layer custom {
+  h1, h2, h3, h4, h5, h6,
+  .h1, .h2, .h3, .h4, .h5, .h6 {
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    color: var(--primary-fg-emphasis);
+    background-color: var(--primary-bg-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    :host {
+      --motion-spatial-fast-duration: 0s;
+      --motion-spatial-duration: 0s;
+      --motion-spatial-slow-duration: 0s;
+      --motion-effects-duration: 0s;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    :host {
+      --outline-color: var(--fg-body);
+      --border-color: var(--fg-3);
+    }
+  }
+
+  // Tighter controls for data-heavy screens; works on any wrapper
+  .density-compact {
+    --btn-input-min-height: 2rem;
+    --btn-input-padding-y: .1875rem;
+    --btn-input-padding-x: .625rem;
+    --btn-input-font-size: var(--font-size-sm);
+    --btn-input-lg-min-height: 2.5rem;
+
+    .table {
+      --table-cell-padding-y: .375rem;
+      --table-cell-padding-x: .75rem;
+    }
+
+    .list-group { --list-group-item-padding-y: .5rem; }
+    .btn-solid, .btn-subtle, .btn-outline, .btn-text { --btn-padding-x: 1rem; }
+    .btn-icon { --btn-padding-x: 0; }
+  }
+}
+
+@if $enable-view-transitions {
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+}

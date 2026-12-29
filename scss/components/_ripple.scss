@@ -1,0 +1,42 @@
+// Pressed-state wave, added and removed by js/ripple.js
+@layer custom {
+  .ripple {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+
+    &::before {
+      position: absolute;
+      inset-block-start: var(--ripple-y);
+      inset-inline-start: var(--ripple-x);
+      width: var(--ripple-size);
+      height: var(--ripple-size);
+      content: "";
+      background-color: currentcolor;
+      border-radius: 50%;
+      opacity: 0;
+      translate: -50% -50%;
+      animation: ripple var(--ripple-duration) var(--motion-effects);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: var(--ripple-opacity);
+      scale: .1;
+    }
+
+    50% { opacity: var(--ripple-opacity); }
+
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ripple { display: none; }
+  }
+}

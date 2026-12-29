@@ -1,0 +1,36 @@
+@use "sass:list";
+@use "../config" as *;
+
+@layer custom {
+  @each $name, $style in $type-scale {
+    .typography-#{$name} {
+      font-size: list.nth($style, 1);
+      font-weight: list.nth($style, 3);
+      line-height: list.nth($style, 2);
+      letter-spacing: list.nth($style, 4);
+    }
+  }
+
+  // Heavier version of any type class, for the one thing that should stand out
+  @each $name, $style in $type-scale {
+    .typography-#{$name}.typography-emphasized {
+      font-weight: if(sass(list.nth($style, 3) == 400): 600; else: 700);
+    }
+  }
+}
+
+@layer utilities {
+  @each $level, $shadow in $elevations {
+    .elevation-#{$level} { box-shadow: $shadow; }
+  }
+
+  @for $lines from 1 through $line-clamps {
+    .line-clamp-#{$lines} {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: $lines;
+      line-clamp: $lines;
+      -webkit-box-orient: vertical;
+    }
+  }
+}
