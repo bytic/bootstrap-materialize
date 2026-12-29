@@ -109,3 +109,16 @@ npm test       # also fails when dist/ is out of date
 ```
 
 `dist/` is committed, so run the build before you commit.
+
+## Releasing
+
+Pushing a version tag publishes the package to npm, through `.github/workflows/publish.yml`:
+
+```sh
+npm version 6.0.0-alpha.2       # updates package.json, commits and tags v6.0.0-alpha.2
+git push --follow-tags
+```
+
+The tag has to match the version in `package.json`, with or without the `v`. Versions with a suffix, such as `6.0.0-alpha.2`, are published under the `next` tag on npm; the others become `latest`.
+
+The workflow uses [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to store. It needs one setup on npmjs.com, in the package settings: add GitHub Actions as a trusted publisher, with organization `bytic`, repository `bootstrap-materialize`, workflow `publish.yml`, and allow `npm publish`.
